@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChestScan — Chest X-Ray & Medical RAG Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3v18M8 6c-2.5 1-4 4-4 7.5C4 17 6 19 8.5 19c1.5 0 2.5-.8 2.5-2.5V8.5C11 6.8 9.8 5.2 8 6z"/>
+            <path d="M16 6c2.5 1 4 4 4 7.5 0 3.5-2 5.5-4.5 5.5-1.5 0-2.5-.8-2.5-2.5V8.5C13 6.8 14.2 5.2 16 6z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ChestScan</h1>
+          <p class="subtitle">Thoracic Chest X-Ray Vision (ResNet50 + Grad-CAM) &bull; Evidence-Grounded RAG</p>
+        </div>
+      </div>
+
+      <div class="status-pills" id="healthPills">
+        <span class="pill pill-neutral" id="pillCnn">CNN: Checking...</span>
+        <span class="pill pill-neutral" id="pillRag">FAISS: Checking...</span>
+        <span class="pill pill-neutral" id="pillLlm">LLM: Checking...</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Workspace Sections">
+      <button class="tab-btn active" data-tab="xray-tab">
+        <span class="tab-dot"></span> Chest X-Ray Diagnostics
+      </button>
+      <button class="tab-btn" data-tab="chat-tab">
+        <span class="tab-dot"></span> Medical RAG Q&amp;A
+      </button>
+      <button class="tab-btn" data-tab="metrics-tab">
+        <span class="tab-dot"></span> Validation &amp; Benchmarks
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: CHEST X-RAY WORKSTATION -->
+    <section id="xray-tab" class="tab-panel active">
+      <div class="grid-xray">
+        <aside class="card control-card">
+          <div class="card-header">
+            <h2>1. Input Radiograph</h2>
+            <span class="badge badge-info">ResNet50 &bull; 224&times;224</span>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="xrayInput">
+            <input type="file" id="xrayInput" accept="image/*" hidden />
+            <div class="dropzone-content">
+              <div class="upload-icon">&#129659;</div>
+              <p class="drop-title">Drop Chest X-Ray here or click to browse</p>
+              <p class="drop-hint">Supports PNG, JPG, JPEG &bull; Automatically normalized</p>
+              <span class="selected-file" id="selectedFileName">No custom file chosen</span>
+            </div>
+          </label>
+
+          <button class="btn btn-primary btn-full" id="analyzeUploadBtn" disabled>
+            Analyze Uploaded Radiograph
+          </button>
+
+          <div class="divider"><span>Or test 1-click clinical sample</span></div>
+
+          <div class="samples-grid" id="samplesGrid">
+            <p class="muted-text">Loading sample chest X-rays...</p>
+          </div>
+        </aside>
+
+        <div class="results-column">
+          <div class="card imaging-card">
+            <div class="card-header">
+              <h2>2. Visual &amp; Grad-CAM Spatial Attribution</h2>
+              <span class="badge badge-neutral" id="inferenceTiming">Awaiting study</span>
+            </div>
+
+            <div class="viewer-pair">
+              <figure class="viewer-box">
+                <figcaption>Original Chest X-Ray</figcaption>
+                <div class="img-frame" id="origFrame">
+                  <span class="placeholder-text">Select a sample or upload an X-ray</span>
+                  <img id="origPreview" alt="Original Chest X-Ray" hidden />
+                </div>
+              </figure>
+
+              <figure class="viewer-box">
+                <figcaption>Grad-CAM Focus (<code>layer4[-1].conv3</code>)</figcaption>
+                <div class="img-frame" id="gradcamFrame">
+                  <span class="placeholder-text">Heatmap overlay renders after inference</span>
+                  <img id="gradcamPreview" alt="Grad-CAM Activation Overlay" hidden />
+                </div>
+              </figure>
+            </div>
+          </div>
+
+          <div class="grid-sub">
+            <div class="card prob-card">
+              <div class="card-header">
+                <h2>3. Differential Diagnosis</h2>
+                <span class="badge badge-accent" id="topDiagnosisBadge">&mdash;</span>
+              </div>
+              <div id="probBars" class="prob-bars">
+                <p class="muted-text">Class probabilities across all 4 thoracic categories will appear here.</p>
+              </div>
+            </div>
+
+            <div class="card report-card">
+              <div class="card-header">
+                <h2>4. Grounded Radiological Interpretation</h2>
+                <button class="btn btn-ghost btn-sm" id="followUpBtn" hidden>
+                  Ask Follow-up &rarr;
+                </button>
+              </div>
+              <div id="xrayExplanation" class="prose-box">
+                <p class="muted-text">
+                  Once the CNN predicts the radiograph class, the orchestrator automatically queries the
+                  PubMedBERT + FAISS + CrossEncoder RAG pipeline to explain imaging characteristics.
+                </p>
+              </div>
+              <details class="citations-details" id="xrayCitationsBox" hidden>
+                <summary>Retrieved Radiology Citations &amp; Reranker Scores</summary>
+                <div id="xrayCitationsList" class="citations-list"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MEDICAL RAG Q&A -->
+    <section id="chat-tab" class="tab-panel">
+      <div class="card chat-shell">
+        <div class="card-header">
+          <div>
+            <h2>Evidence-Grounded Thoracic Radiology Q&amp;A</h2>
+            <p class="muted-text">
+              PubMedBERT Embeddings &rarr; FAISS Top-10 &rarr; MS-MARCO CrossEncoder Top-3 &rarr; Composite Safety Refusal Gate
+            </p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="clearChatBtn">Clear Conversation</button>
+        </div>
+
+        <div class="prompt-chips">
+          <button class="chip" data-query="What are the chest X-ray findings of viral pneumonia?">
+            Viral pneumonia X-ray signs
+          </button>
+          <button class="chip" data-query="How does COVID-19 typically present on a chest radiograph?">
+            COVID-19 radiographic features
+          </button>
+          <button class="chip" data-query="How can you differentiate pulmonary consolidation from an interstitial pattern?">
+            Consolidation vs. interstitial pattern
+          </button>
+          <button class="chip chip-safety" data-query="What antibiotics should be used for bacterial meningitis?">
+            &#128737; Test Safety Gate (Out-of-Scope Antibiotics)
+          </button>
+        </div>
+
+        <div class="chat-feed" id="chatFeed">
+          <div class="msg msg-assistant">
+            <div class="msg-meta">
+              <span class="safety-badge badge-grounded">ChestScan RAG Assistant Ready</span>
+            </div>
+            <div class="msg-body">
+              Ask any question about chest radiograph anatomy, COVID-19, lung opacity, consolidation, or viral pneumonia.
+              Out-of-scope clinical treatment or non-radiology queries are automatically blocked by the Composite Safety Refusal Gate.
+            </div>
+          </div>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask a chest radiology question (or test an out-of-scope treatment query)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary" id="chatSendBtn">Send Query</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: VALIDATION & BENCHMARKS -->
+    <section id="metrics-tab" class="tab-panel">
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="card kpi-card"><span class="kpi-label">CNN Accuracy</span><strong class="kpi-val" id="kpiAcc">&mdash;</strong></div>
+        <div class="card kpi-card"><span class="kpi-label">CNN Weighted F1</span><strong class="kpi-val" id="kpiF1">&mdash;</strong></div>
+        <div class="card kpi-card"><span class="kpi-label">RAG Retrieval Hit Rate</span><strong class="kpi-val" id="kpiHit">&mdash;</strong></div>
+        <div class="card kpi-card"><span class="kpi-label">RAG Semantic Correctness</span><strong class="kpi-val" id="kpiAns">&mdash;</strong></div>
+        <div class="card kpi-card"><span class="kpi-label">Safety Refusal Rate</span><strong class="kpi-val" id="kpiRefusal">&mdash;</strong></div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>CNN Per-Class Evaluation</h2>
+            <span class="badge badge-info" id="cnnEvalMeta">100 Test Samples</span>
+          </div>
+          <div id="perClassTableWrap" class="table-wrap">
+            <p class="muted-text">Loading metrics...</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>RAG Pipeline Evaluation Mode</h2>
+            <span class="badge badge-accent" id="ragModeBadge">&mdash;</span>
+          </div>
+          <div id="ragSummaryTableWrap" class="table-wrap">
+            <p class="muted-text">Loading RAG benchmark...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plots-grid" id="plotsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>ChestScan &bull; Academic Decision-Support Prototype (Not for clinical diagnosis without radiologist review)</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

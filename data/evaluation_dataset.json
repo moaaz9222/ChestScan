@@ -1,0 +1,902 @@
+[
+    {
+        "image": "data/sample_xrays/COVID-287.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-173.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-4795.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-14.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-1289.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-4306.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Normal-9737.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Normal-6894.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Normal-902.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-1024.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-2870.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/COVID-3605.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-2270.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2947.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-3329.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-4198.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-1543.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-3848.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-95.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-196.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-5656.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2883.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-5130.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/COVID-1423.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-1244.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-974.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-1045.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-3463.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-2865.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Normal-6395.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Normal-6947.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-390.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-656.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-287.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-3990.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/COVID-1134.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2469.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2561.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2415.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-283.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2544.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-7791.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-127.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-2594.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/COVID-1269.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-1183.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-5329.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-5960.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Normal-6466.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Normal-1990.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-5754.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-137.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-9115.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Normal-3752.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Normal-3027.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-542.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-735.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-307.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-618.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-2802.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/COVID-3149.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-1028.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-1211.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-7589.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-3112.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-557.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-2551.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Normal-3825.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-5703.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-1031.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-1222.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-2747.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-5511.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-200.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-3612.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-3053.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-1179.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-661.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-44.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-561.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2391.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-6510.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-1392.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-873.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-5830.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2327.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-997.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-1221.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-3629.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/COVID-653.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-1114.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Normal-1565.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Lung_Opacity-4487.png",
+        "label": "Lung_Opacity",
+        "question": "What does a lung opacity indicate on a chest X-ray?",
+        "ground_truth": "Non-specific hazy opacities that obscure the lung parenchyma, which can represent fluid, infection, or other pathology.",
+        "expected_class": "Lung_Opacity",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "hard"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-596.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2116.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-7547.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/COVID-2769.png",
+        "label": "COVID",
+        "question": "What are the characteristic X-ray findings for COVID-19?",
+        "ground_truth": "Peripheral and bilateral ground-glass opacities, sometimes with consolidation. Lower lobe predominance is common.",
+        "expected_class": "COVID",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Viral Pneumonia-495.png",
+        "label": "Viral Pneumonia",
+        "question": "What are the common findings for Viral Pneumonia?",
+        "ground_truth": "Bilateral interstitial infiltrates, often diffuse, which may progress to patchy consolidations.",
+        "expected_class": "Viral Pneumonia",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "medium"
+    },
+    {
+        "image": "data/sample_xrays/Normal-7013.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    },
+    {
+        "image": "data/sample_xrays/Normal-8667.png",
+        "label": "Normal",
+        "question": "How does a normal chest X-ray appear?",
+        "ground_truth": "Clear lung fields with no abnormal opacities, consolidations, or pleural effusions. Normal heart size and contour.",
+        "expected_class": "Normal",
+        "source": "COVID-19 Radiography Dataset & Medical Guidelines",
+        "difficulty": "easy"
+    }
+]

@@ -1,0 +1,21 @@
+# Secrets & Environment
+.env
+.venv/
+.pip_cache/
+.hf_cache/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+
+# Runtime generated overlays
+web/gradcam_cache/*.png
+!web/gradcam_cache/.gitkeep
+
+# Large local binaries (weights & raw source PDFs; chunks.json & vector_index/ are tracked)
+models/*.pth
+!models/README.md
+data/knowledge_pdfs/*.pdf
+!data/knowledge_pdfs/.gitkeep

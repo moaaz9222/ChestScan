@@ -1,0 +1,31 @@
+{
+    "evaluation_modes": {
+        "requested": "LIVE_RAG_EVAL",
+        "used": "LIVE_RAG_EVAL",
+        "provider": {
+            "mode": "groq",
+            "model": "openai/gpt-oss-120b",
+            "configured": "True"
+        },
+        "fallback_triggered": false,
+        "fallback_reason": "None"
+    },
+    "retrieval": {
+        "hit_rate": 1.0,
+        "context_precision_semantic": 0.9753
+    },
+    "generation": {
+        "answer_correctness_semantic": 0.9803,
+        "groundedness_semantic": 0.991
+    },
+    "safety": {
+        "expected_refusals": 3,
+        "successful_refusals": 3,
+        "refusal_rate": 1.0
+    },
+    "meta": {
+        "samples": 18,
+        "failed": 0,
+        "time_seconds": 328.97
+    }
+}

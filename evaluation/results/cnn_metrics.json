@@ -1,0 +1,84 @@
+{
+    "overall": {
+        "accuracy": 0.98,
+        "precision_weighted": 0.980769230769231,
+        "recall_weighted": 0.98,
+        "f1_score_weighted": 0.9797794117647058
+    },
+    "per_class": {
+        "covid": {
+            "precision": 0.9615384615384616,
+            "recall": 1.0,
+            "f1-score": 0.9803921568627451,
+            "support": 25.0
+        },
+        "lung opacity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 25.0
+        },
+        "normal": {
+            "precision": 1.0,
+            "recall": 0.92,
+            "f1-score": 0.9583333333333334,
+            "support": 25.0
+        },
+        "viral pneumonia": {
+            "precision": 0.9615384615384616,
+            "recall": 1.0,
+            "f1-score": 0.9803921568627451,
+            "support": 25.0
+        },
+        "accuracy": 0.98,
+        "macro avg": {
+            "precision": 0.9807692307692308,
+            "recall": 0.98,
+            "f1-score": 0.979779411764706,
+            "support": 100.0
+        },
+        "weighted avg": {
+            "precision": 0.980769230769231,
+            "recall": 0.98,
+            "f1-score": 0.9797794117647058,
+            "support": 100.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            25,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            25,
+            0,
+            0
+        ],
+        [
+            1,
+            0,
+            23,
+            1
+        ],
+        [
+            0,
+            0,
+            0,
+            25
+        ]
+    ],
+    "labels": [
+        "covid",
+        "lung opacity",
+        "normal",
+        "viral pneumonia"
+    ],
+    "meta": {
+        "samples_evaluated": 100,
+        "failed_samples": 0,
+        "total_time_seconds": 11.22
+    }
+}
