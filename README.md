@@ -57,13 +57,7 @@ flowchart LR
 | **Macro Avg F1-Score** | **94.40%** |
 | **Weighted Avg F1-Score** | **93.79%** |
 
-### Computer Vision — Standalone Deployment Suite (`evaluation/evaluate_cnn.py`, n = 100 stratified radiographs)
-| Metric | Score |
-|---|---|
-| **Overall Accuracy** | **98.00%** |
-| **Weighted Precision** | **98.08%** |
-| **Weighted Recall** | **98.00%** |
-| **Weighted F1-Score** | **97.98%** |
+
 
 ### Medical RAG (`evaluation/evaluate_rag.py`, `LIVE_RAG_EVAL` via Groq `openai/gpt-oss-120b`, n = 18 queries)
 | Metric | Score |
