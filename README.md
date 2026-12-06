@@ -50,7 +50,14 @@ flowchart LR
 
 ## Verified Benchmark Results
 
-### Computer Vision (`evaluation/evaluate_cnn.py`, n = 100 stratified radiographs)
+### Computer Vision — Full Dataset Held-Out Test Set (`notebooks/01_CNN_EDA_and_Training.ipynb`, n = 3,175 of 21,165 radiographs)
+| Metric | Score |
+|---|---|
+| **Test Accuracy** | **93.83%** |
+| **Macro Avg F1-Score** | **94.40%** |
+| **Weighted Avg F1-Score** | **93.79%** |
+
+### Computer Vision — Standalone Deployment Suite (`evaluation/evaluate_cnn.py`, n = 100 stratified radiographs)
 | Metric | Score |
 |---|---|
 | **Overall Accuracy** | **98.00%** |
