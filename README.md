@@ -6,6 +6,12 @@ ChestScan combines a fine-tuned **ResNet50** chest X-ray classifier (with **Grad
 
 ---
 
+## Application Preview
+
+![ChestScan Chest X-Ray Diagnostics & Grad-CAM Workstation](assets/chestscan_diagnostics.png)
+
+---
+
 ## Architecture
 
 ```mermaid
