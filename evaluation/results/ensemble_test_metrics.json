@@ -1,0 +1,132 @@
+{
+  "dataset_size": 21165,
+  "test_size": 3175,
+  "img_size": 288,
+  "use_clahe": true,
+  "tta_views": 2,
+  "ensemble_weights": {
+    "convnextv2_base": 0.4,
+    "densenet201": 0.6
+  },
+  "temperatures": {
+    "convnextv2_base": 0.8789,
+    "densenet201": 0.7783
+  },
+  "ablation_table": [
+    {
+      "Model": "Baseline: ResNet50 (layer4+fc, 224px)",
+      "Test Acc (%)": 93.83,
+      "Macro F1 (%)": 94.4,
+      "COVID F1 (%)": 96.45,
+      "Lung_Op Rec (%)": 87.92,
+      "Lung_Op F1 (%)": 91.36,
+      "Normal F1 (%)": 94.03,
+      "Viral Pneu F1 (%)": 95.74,
+      "Errors / 3175": 196
+    },
+    {
+      "Model": "DenseNet201 (288px + CLAHE + TTA)",
+      "Test Acc (%)": 95.94,
+      "Macro F1 (%)": 96.54,
+      "COVID F1 (%)": 98.98,
+      "Lung_Op Rec (%)": 91.57,
+      "Lung_Op F1 (%)": 93.76,
+      "Normal F1 (%)": 95.92,
+      "Viral Pneu F1 (%)": 97.49,
+      "Errors / 3175": 129
+    },
+    {
+      "Model": "ConvNeXtV2-Base (288px + CLAHE + TTA)",
+      "Test Acc (%)": 96.13,
+      "Macro F1 (%)": 96.61,
+      "COVID F1 (%)": 98.98,
+      "Lung_Op Rec (%)": 92.13,
+      "Lung_Op F1 (%)": 94.06,
+      "Normal F1 (%)": 96.17,
+      "Viral Pneu F1 (%)": 97.24,
+      "Errors / 3175": 123
+    },
+    {
+      "Model": "Ensemble (0.40 ConvNeXtV2 + 0.60 DenseNet201)",
+      "Test Acc (%)": 96.13,
+      "Macro F1 (%)": 96.63,
+      "COVID F1 (%)": 99.07,
+      "Lung_Op Rec (%)": 92.13,
+      "Lung_Op F1 (%)": 94.11,
+      "Normal F1 (%)": 96.11,
+      "Viral Pneu F1 (%)": 97.24,
+      "Errors / 3175": 123
+    }
+  ],
+  "ensemble_confusion_matrix": [
+    [
+      534,
+      1,
+      6,
+      1
+    ],
+    [
+      0,
+      831,
+      71,
+      0
+    ],
+    [
+      2,
+      32,
+      1493,
+      2
+    ],
+    [
+      0,
+      0,
+      8,
+      194
+    ]
+  ],
+  "ensemble_roc_auc": {
+    "COVID": 0.99924,
+    "Lung_Opacity": 0.99274,
+    "Normal": 0.9921,
+    "Viral Pneumonia": 0.99948
+  },
+  "ensemble_classification_report": {
+    "COVID": {
+      "precision": 0.996268656716418,
+      "recall": 0.985239852398524,
+      "f1-score": 0.9907235621521335,
+      "support": 542.0
+    },
+    "Lung_Opacity": {
+      "precision": 0.9618055555555556,
+      "recall": 0.9212860310421286,
+      "f1-score": 0.9411098527746319,
+      "support": 902.0
+    },
+    "Normal": {
+      "precision": 0.9461343472750317,
+      "recall": 0.9764551994767822,
+      "f1-score": 0.9610556807209527,
+      "support": 1529.0
+    },
+    "Viral Pneumonia": {
+      "precision": 0.9847715736040609,
+      "recall": 0.9603960396039604,
+      "f1-score": 0.9724310776942355,
+      "support": 202.0
+    },
+    "accuracy": 0.961259842519685,
+    "macro avg": {
+      "precision": 0.9722450332877666,
+      "recall": 0.9608442806303488,
+      "f1-score": 0.9663300433354884,
+      "support": 3175.0
+    },
+    "weighted avg": {
+      "precision": 0.961602991465497,
+      "recall": 0.961259842519685,
+      "f1-score": 0.9611774713088965,
+      "support": 3175.0
+    }
+  }
+}

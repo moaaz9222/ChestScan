@@ -17,6 +17,12 @@ if LOCAL_HF_CACHE.exists():
     os.environ.setdefault("HF_HOME", str(LOCAL_HF_CACHE))
 
 MODEL_PATH = MODELS_DIR / "best_resnet50.pth"
+CONVNEXT_MODEL_PATH = MODELS_DIR / "best_convnextv2_base.pth"
+DENSENET_MODEL_PATH = MODELS_DIR / "best_densenet201.pth"
+ENSEMBLE_METRICS_PATH = BASE_DIR / "evaluation" / "results" / "ensemble_test_metrics.json"
+ENSEMBLE_IMG_SIZE = 288
+ENSEMBLE_WEIGHTS = {"convnextv2_base": 0.40, "densenet201": 0.60}
+ENSEMBLE_TEMPERATURES = {"convnextv2_base": 0.8789, "densenet201": 0.7783}
 CHUNKS_JSON_PATH = DATA_DIR / "chunks.json"
 VECTOR_INDEX_DIR = DATA_DIR / "vector_index"
 SAMPLE_XRAYS_DIR = DATA_DIR / "sample_xrays"

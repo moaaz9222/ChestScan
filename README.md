@@ -2,7 +2,7 @@
 
 **Multimodal Thoracic Radiology Diagnostic & Evidence-Grounded Clinical Assistant**
 
-ChestScan combines a fine-tuned **ResNet50** chest X-ray classifier (with **Grad-CAM** spatial explainability) and a two-stage **Retrieval-Augmented Generation (RAG)** pipeline (**PubMedBERT + FAISS + CrossEncoder + Composite Safety Refusal Gate**) inside a custom **FastAPI** clinical workstation UI.
+ChestScan combines a **calibrated heterogeneous dual-backbone ensemble (`ConvNeXtV2-Base` + `DenseNet201`, `288×288` + Mild CLAHE + 2-View TTA + `9×9` Grad-CAM)** and a two-stage **Retrieval-Augmented Generation (RAG)** pipeline (**PubMedBERT + FAISS + CrossEncoder + Composite Safety Refusal Gate**) inside a custom **FastAPI** clinical workstation UI.
 
 ---
 
@@ -19,7 +19,7 @@ flowchart LR
     U[Clinician / Web UI] -->|Upload X-Ray or Sample| API[FastAPI Backend]
     U -->|Medical Question| API
     API --> ORCH[ChestScanAgent Orchestrator]
-    ORCH -->|Image| CV[ResNet50 Classifier + Grad-CAM]
+    ORCH -->|Image| CV[ConvNeXtV2-Base + DenseNet201 Ensemble + Grad-CAM]
     CV -->|Diagnosis + Probabilities + Heatmap| ORCH
     ORCH -->|Auto-Query or Direct Question| RET[PubMedBERT + FAISS Top-10]
     RET --> RR[MS-MARCO CrossEncoder Top-3]
@@ -36,8 +36,8 @@ flowchart LR
 
 1. **Thoracic Chest X-Ray Diagnostics (`core/vision.py`)**
    - Classifies radiographs into **4 clinical categories**: `COVID`, `Lung_Opacity`, `Normal`, and `Viral Pneumonia`.
-   - Generates **Grad-CAM** overlays hooked on `layer4[-1].conv3` so clinicians can inspect the exact lung regions driving the prediction.
-   - Outputs calibrated softmax probabilities across all 4 classes alongside inference latency.
+   - Runs a **temperature-calibrated heterogeneous ensemble** (`0.40 × ConvNeXtV2-Base` + `0.60 × DenseNet201`) at `288×288` resolution with 50/50 mild CLAHE contrast enhancement and 2-view Test-Time Augmentation (TTA), with automatic fallback to baseline `ResNet50` if ensemble weights are absent.
+   - Generates **Grad-CAM** overlays hooked on `ConvNeXtV2 stages[-1].blocks[-1]` (`9×9 → 288×288`) so clinicians can inspect the exact lung regions driving the prediction.
 2. **Evidence-Grounded Medical RAG (`core/rag_engine.py`)**
    - Semantic chunking over curated thoracic radiology textbooks and clinical PDFs (`data/chunks.json`).
    - Dense retrieval using `microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext` + `FAISS`, followed by `cross-encoder/ms-marco-MiniLM-L-6-v2` reranking.
@@ -50,14 +50,15 @@ flowchart LR
 
 ## Verified Benchmark Results
 
-### Computer Vision — Full Dataset Held-Out Test Set (`notebooks/01_CNN_EDA_and_Training.ipynb`, n = 3,175 of 21,165 radiographs)
-| Metric | Score |
-|---|---|
-| **Test Accuracy** | **93.83%** |
-| **Macro Avg F1-Score** | **94.40%** |
-| **Weighted Avg F1-Score** | **93.79%** |
+### Computer Vision — Full Held-Out Test Set Ablation (`n = 3,175` of `21,165` radiographs, exact same `seed=42` split)
+| Architecture | Test Acc | Macro F1 | COVID F1 | **Lung_Opacity Recall** | **Lung_Opacity F1** | Normal F1 | Viral Pneu F1 | Errors / 3,175 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baseline: `ResNet50` (`layer4+fc`, `224px`) [`01_CNN`] | 93.83% | 94.40% | 96.45% | 87.92% | 91.36% | 94.03% | 95.74% | 196 |
+| `DenseNet201` (`288px` + CLAHE + TTA) [`03_Ensemble`] | 95.94% | 96.54% | 98.98% | 91.57% | 93.76% | 95.92% | 97.49% | 129 |
+| `ConvNeXtV2-Base` (`288px` + CLAHE + TTA) [`03_Ensemble`] | 96.13% | 96.61% | 98.98% | 92.13% | 94.06% | 96.17% | 97.24% | 123 |
+| **Calibrated Ensemble (`0.40 ConvNeXtV2 + 0.60 DenseNet201`)** | **96.13%** | **96.63%** | **99.07%** | **92.13%** | **94.11%** | **96.11%** | **97.24%** | **123** *(-37.2%)* |
 
-
+> **Per-Class ROC AUC (Calibrated Ensemble, `n = 3,175`):** COVID `0.9992` • Lung_Opacity `0.9927` • Normal `0.9921` • Viral Pneumonia `0.9995`. Zero `Lung_Opacity` or `Viral Pneumonia` radiographs are misclassified as COVID.
 
 ### Medical RAG (`evaluation/evaluate_rag.py`, `LIVE_RAG_EVAL` via Groq `openai/gpt-oss-120b`, n = 18 queries)
 | Metric | Score |
@@ -87,14 +88,17 @@ ChestScan/
 │   └── orchestrator.py     # Multimodal ChestScanAgent router
 ├── web/                    # Custom HTML/CSS/JS clinical workstation UI
 ├── notebooks/
-│   ├── 01_CNN_EDA_and_Training.ipynb      # EDA, Augmentation, Fine-Tuning, ROC/AUC & Grad-CAM
-│   └── 02_RAG_Pipeline_and_Evaluation.ipynb # Chunking, PCA embeddings, Reranking & Safety eval
+│   ├── 01_CNN_EDA_and_Training.ipynb           # Baseline EDA, ResNet50 fine-tuning, ROC/AUC & Grad-CAM
+│   ├── 02_RAG_Pipeline_and_Evaluation.ipynb    # Chunking, PCA embeddings, Reranking & Safety eval
+│   └── 03_Ensemble_ConvNeXtV2_DenseNet201.ipynb # Upgraded 288px CLAHE ConvNeXtV2-Base + DenseNet201 Ensemble & Ablation
 ├── evaluation/
 │   ├── evaluate_cnn.py     # CNN evaluation + confusion matrix & per-class plots
 │   ├── evaluate_rag.py     # Live RAG benchmark evaluation + summary chart
 │   └── results/            # Saved JSON metrics, Markdown reports, and PNG plots
 ├── models/
-│   └── best_resnet50.pth   # Fine-tuned ResNet50 checkpoint
+│   ├── best_convnextv2_base.pth # Fine-tuned ConvNeXtV2-Base (288px, local binary)
+│   ├── best_densenet201.pth     # Fine-tuned DenseNet201 (288px, local binary)
+│   └── best_resnet50.pth        # Baseline ResNet50 checkpoint (local binary)
 └── data/
     ├── chunks.json         # Pre-chunked radiology corpus
     ├── vector_index/       # Persisted FAISS index
@@ -131,8 +135,9 @@ ChestScan/
 ---
 
 ## Jupyter Notebooks
-- [`notebooks/01_CNN_EDA_and_Training.ipynb`](notebooks/01_CNN_EDA_and_Training.ipynb): Full EDA, augmentation previews, `WeightedRandomSampler`, ResNet50 fine-tuning (`layer4` + `fc`), training curves, confusion matrix, multi-class ROC/AUC, and Grad-CAM panels. Automatically detects Kaggle/Colab full dataset (`COVID-19 Radiography Database`, 21,165 images) or runs locally on the stratified subset.
+- [`notebooks/01_CNN_EDA_and_Training.ipynb`](notebooks/01_CNN_EDA_and_Training.ipynb): Baseline EDA, augmentation previews, `WeightedRandomSampler`, ResNet50 fine-tuning (`layer4` + `fc`, 93.83% test accuracy), confusion matrix, ROC/AUC, and Grad-CAM panels.
 - [`notebooks/02_RAG_Pipeline_and_Evaluation.ipynb`](notebooks/02_RAG_Pipeline_and_Evaluation.ipynb): Corpus statistics, 2D PCA visualization of PubMedBERT FAISS vectors, CrossEncoder reranking analysis, live safety-gate tests, and quantitative benchmark plots.
+- [`notebooks/03_Ensemble_ConvNeXtV2_DenseNet201.ipynb`](notebooks/03_Ensemble_ConvNeXtV2_DenseNet201.ipynb): Upgraded `288×288` mild-CLAHE heterogeneous dual-backbone ensemble (`ConvNeXtV2-Base` + `DenseNet201`), 2-stage full fine-tuning with Model EMA, 2-view TTA, validation-only temperature calibration & blending (`96.13%` test accuracy, `96.63%` macro F1, `92.13%` Lung_Opacity recall, `-37.2%` error reduction).
 
 ---
 

@@ -25,6 +25,7 @@ from core.config import (
     CHUNKS_JSON_PATH,
     CLASSES,
     DISPLAY_NAMES,
+    ENSEMBLE_METRICS_PATH,
     GRADCAM_DIR,
     MODEL_PATH,
     RESULTS_DIR,
@@ -34,6 +35,7 @@ from core.config import (
 )
 from core.llm_client import get_active_provider_info
 from core.orchestrator import ChestScanAgent
+from core.vision import detect_available_vision_backend
 
 logging.basicConfig(
     level=logging.INFO,
@@ -89,10 +91,12 @@ async def health():
         except Exception:
             chunk_count = 0
 
+    vision_info = detect_available_vision_backend()
     return {
         "status": "online",
         "app": "ChestScan",
-        "cnn_model_ready": MODEL_PATH.exists(),
+        "cnn_model_ready": vision_info["ready"],
+        "vision_backend": vision_info,
         "faiss_index_ready": (VECTOR_INDEX_DIR / "index.faiss").exists(),
         "chunks_count": chunk_count,
         "llm": get_active_provider_info(),
@@ -210,6 +214,7 @@ async def get_metrics():
     """Return latest saved CNN and RAG evaluation JSON metrics and chart availability."""
     cnn_data = None
     rag_data = None
+    ensemble_data = None
 
     cnn_file = RESULTS_DIR / "cnn_metrics.json"
     rag_file = RESULTS_DIR / "rag_metrics.json"
@@ -222,7 +227,17 @@ async def get_metrics():
         with open(rag_file, "r", encoding="utf-8") as f:
             rag_data = json.load(f)
 
+    if ENSEMBLE_METRICS_PATH.exists():
+        with open(ENSEMBLE_METRICS_PATH, "r", encoding="utf-8") as f:
+            ensemble_data = json.load(f)
+
     plots = {
+        "ensemble_confusion_matrix": "/results/ensemble_confusion_matrix.png"
+        if (RESULTS_DIR / "ensemble_confusion_matrix.png").exists()
+        else None,
+        "ensemble_ablation_roc": "/results/ensemble_ablation_roc.png"
+        if (RESULTS_DIR / "ensemble_ablation_roc.png").exists()
+        else None,
         "confusion_matrix": "/results/confusion_matrix.png"
         if (RESULTS_DIR / "confusion_matrix.png").exists()
         else None,
@@ -234,7 +249,7 @@ async def get_metrics():
         else None,
     }
 
-    return {"cnn": cnn_data, "rag": rag_data, "plots": plots}
+    return {"cnn": cnn_data, "ensemble": ensemble_data, "rag": rag_data, "plots": plots}
 
 
 if __name__ == "__main__":

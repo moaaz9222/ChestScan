@@ -32,8 +32,20 @@ async function loadHealth() {
     const data = await res.json();
 
     const cnnPill = document.getElementById("pillCnn");
-    cnnPill.textContent = data.cnn_model_ready ? "CNN: ResNet50 Ready" : "CNN: Missing";
+    const vb = data.vision_backend || {};
+    cnnPill.textContent = data.cnn_model_ready
+      ? `Vision: ${vb.label || "Ready"}`
+      : "Vision: Missing";
     cnnPill.className = `pill ${data.cnn_model_ready ? "pill-ok" : "pill-warn"}`;
+
+    const modelBadge = document.getElementById("visionModelBadge");
+    if (modelBadge && vb.label) {
+      modelBadge.textContent = `${vb.mode === "ensemble" ? "Ensemble" : vb.label} • ${vb.img_size || 288}×${vb.img_size || 288}`;
+    }
+    const gcLabel = document.getElementById("gradcamLayerLabel");
+    if (gcLabel && vb.gradcam_layer) {
+      gcLabel.textContent = vb.gradcam_layer;
+    }
 
     const ragPill = document.getElementById("pillRag");
     ragPill.textContent = data.faiss_index_ready
@@ -150,7 +162,7 @@ async function runXrayAnalysis({ file = null, sampleName = null }) {
   const citationsList = document.getElementById("xrayCitationsList");
   const followUpBtn = document.getElementById("followUpBtn");
 
-  timingEl.textContent = "Running ResNet50 + Grad-CAM + RAG...";
+  timingEl.textContent = "Running Ensemble + Grad-CAM + RAG...";
   badgeEl.textContent = "Analyzing...";
   explanationEl.innerHTML = `<p class="muted-text">Generating Grad-CAM activation map and retrieving radiological context...</p>`;
   citationsBox.hidden = true;
@@ -338,7 +350,74 @@ async function loadMetrics() {
     const res = await fetch("/api/metrics");
     const data = await res.json();
 
-    if (data.cnn) {
+    if (data.ensemble) {
+      const rep = data.ensemble.ensemble_classification_report || {};
+      const acc = rep.accuracy || 0;
+      const macroF1 = rep["macro avg"]?.["f1-score"] || 0;
+      document.getElementById("kpiAcc").textContent = `${(acc * 100).toFixed(2)}%`;
+      document.getElementById("kpiF1").textContent = `${(macroF1 * 100).toFixed(2)}%`;
+      document.getElementById("cnnEvalMeta").textContent = `${data.ensemble.test_size?.toLocaleString() || "3,175"} Held-Out Test (288px + TTA)`;
+
+      const clsOrder = ["COVID", "Lung_Opacity", "Normal", "Viral Pneumonia"];
+      const aucs = data.ensemble.ensemble_roc_auc || {};
+      const rows = clsOrder
+        .filter((lbl) => rep[lbl])
+        .map((lbl) => {
+          const s = rep[lbl];
+          const aucVal = aucs[lbl] !== undefined ? aucs[lbl].toFixed(4) : "—";
+          return `<tr>
+            <td><strong>${escapeHtml(lbl)}</strong></td>
+            <td>${s.precision.toFixed(4)}</td>
+            <td>${s.recall.toFixed(4)}</td>
+            <td>${s["f1-score"].toFixed(4)}</td>
+            <td>${aucVal}</td>
+            <td>${Math.round(s.support)}</td>
+          </tr>`;
+        })
+        .join("");
+
+      document.getElementById("perClassTableWrap").innerHTML = `
+        <table>
+          <thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC AUC</th><th>Support</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+
+      const ablRows = data.ensemble.ablation_table || [];
+      const ablCard = document.getElementById("ablationCard");
+      const ablWrap = document.getElementById("ablationTableWrap");
+      if (ablRows.length && ablCard && ablWrap) {
+        ablWrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Test Acc</th>
+                <th>Macro F1</th>
+                <th>COVID F1</th>
+                <th>Lung_Op Recall</th>
+                <th>Lung_Op F1</th>
+                <th>Errors / 3,175</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ablRows
+                .map(
+                  (r, i) => `<tr ${i === ablRows.length - 1 ? 'style="font-weight:700;"' : ""}>
+                    <td>${escapeHtml(r.Model)}</td>
+                    <td>${Number(r["Test Acc (%)"]).toFixed(2)}%</td>
+                    <td>${Number(r["Macro F1 (%)"]).toFixed(2)}%</td>
+                    <td>${Number(r["COVID F1 (%)"]).toFixed(2)}%</td>
+                    <td>${Number(r["Lung_Op Rec (%)"]).toFixed(2)}%</td>
+                    <td>${Number(r["Lung_Op F1 (%)"]).toFixed(2)}%</td>
+                    <td>${r["Errors / 3175"]}</td>
+                  </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>`;
+        ablCard.hidden = false;
+      }
+    } else if (data.cnn) {
       const ov = data.cnn.overall;
       document.getElementById("kpiAcc").textContent = `${(ov.accuracy * 100).toFixed(2)}%`;
       document.getElementById("kpiF1").textContent = `${(ov.f1_score_weighted * 100).toFixed(2)}%`;
@@ -388,8 +467,8 @@ async function loadMetrics() {
 
     const plotsGrid = document.getElementById("plotsGrid");
     const plotDefs = [
-      { key: "confusion_matrix", title: "CNN Confusion Matrix" },
-      { key: "per_class_metrics", title: "CNN Per-Class Performance" },
+      { key: "ensemble_confusion_matrix", title: "Ensemble Confusion Matrix (n=3,175)" },
+      { key: "ensemble_ablation_roc", title: "Ensemble ROC Curves & Ablation Study" },
       { key: "rag_metrics_chart", title: "RAG Benchmark Summary" },
     ];
     const plotCards = plotDefs

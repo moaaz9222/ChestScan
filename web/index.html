@@ -18,7 +18,7 @@
         </div>
         <div>
           <h1>ChestScan</h1>
-          <p class="subtitle">Thoracic Chest X-Ray Vision (ResNet50 + Grad-CAM) &bull; Evidence-Grounded RAG</p>
+          <p class="subtitle">Thoracic Chest X-Ray Vision (ConvNeXtV2-Base + DenseNet201 Ensemble &bull; Grad-CAM) &bull; Evidence-Grounded RAG</p>
         </div>
       </div>
 
@@ -49,7 +49,7 @@
         <aside class="card control-card">
           <div class="card-header">
             <h2>1. Input Radiograph</h2>
-            <span class="badge badge-info">ResNet50 &bull; 224&times;224</span>
+            <span class="badge badge-info" id="visionModelBadge">Ensemble &bull; 288&times;288 + CLAHE</span>
           </div>
 
           <label class="dropzone" id="dropzone" for="xrayInput">
@@ -90,7 +90,7 @@
               </figure>
 
               <figure class="viewer-box">
-                <figcaption>Grad-CAM Focus (<code>layer4[-1].conv3</code>)</figcaption>
+                <figcaption>Grad-CAM Focus (<code id="gradcamLayerLabel">ConvNeXtV2 stages[-1].blocks[-1]</code>)</figcaption>
                 <div class="img-frame" id="gradcamFrame">
                   <span class="placeholder-text">Heatmap overlay renders after inference</span>
                   <img id="gradcamPreview" alt="Grad-CAM Activation Overlay" hidden />
@@ -188,8 +188,8 @@
     <!-- TAB 3: VALIDATION & BENCHMARKS -->
     <section id="metrics-tab" class="tab-panel">
       <div class="kpi-grid" id="kpiGrid">
-        <div class="card kpi-card"><span class="kpi-label">CNN Accuracy</span><strong class="kpi-val" id="kpiAcc">&mdash;</strong></div>
-        <div class="card kpi-card"><span class="kpi-label">CNN Weighted F1</span><strong class="kpi-val" id="kpiF1">&mdash;</strong></div>
+        <div class="card kpi-card"><span class="kpi-label">Ensemble Test Acc (n=3,175)</span><strong class="kpi-val" id="kpiAcc">&mdash;</strong></div>
+        <div class="card kpi-card"><span class="kpi-label">Ensemble Macro F1</span><strong class="kpi-val" id="kpiF1">&mdash;</strong></div>
         <div class="card kpi-card"><span class="kpi-label">RAG Retrieval Hit Rate</span><strong class="kpi-val" id="kpiHit">&mdash;</strong></div>
         <div class="card kpi-card"><span class="kpi-label">RAG Semantic Correctness</span><strong class="kpi-val" id="kpiAns">&mdash;</strong></div>
         <div class="card kpi-card"><span class="kpi-label">Safety Refusal Rate</span><strong class="kpi-val" id="kpiRefusal">&mdash;</strong></div>
@@ -198,8 +198,8 @@
       <div class="metrics-grid">
         <div class="card">
           <div class="card-header">
-            <h2>CNN Per-Class Evaluation</h2>
-            <span class="badge badge-info" id="cnnEvalMeta">100 Test Samples</span>
+            <h2>Ensemble Per-Class Evaluation</h2>
+            <span class="badge badge-info" id="cnnEvalMeta">3,175 Held-Out Test</span>
           </div>
           <div id="perClassTableWrap" class="table-wrap">
             <p class="muted-text">Loading metrics...</p>
@@ -215,6 +215,14 @@
             <p class="muted-text">Loading RAG benchmark...</p>
           </div>
         </div>
+      </div>
+
+      <div class="card" id="ablationCard" style="margin-bottom: 1.25rem;" hidden>
+        <div class="card-header">
+          <h2>Architecture Upgrade &amp; Ablation Study (Exact Same 3,175 Held-Out Test Split)</h2>
+          <span class="badge badge-info">ResNet50 &rarr; DenseNet201 &rarr; ConvNeXtV2-Base &rarr; Calibrated Ensemble</span>
+        </div>
+        <div id="ablationTableWrap" class="table-wrap"></div>
       </div>
 
       <div class="plots-grid" id="plotsGrid"></div>
